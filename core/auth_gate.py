@@ -23,6 +23,14 @@ _LOCKOUT_SECONDS = 60
 
 
 def _load_hash() -> str | None:
+    from core.app_config import dev_mode, load_env, password_hash
+
+    load_env()
+    h = password_hash()
+    if h:
+        return h
+    if dev_mode():
+        return None
     env_val = os.environ.get("APP_PASSWORD_HASH", "").strip()
     if env_val:
         return env_val
@@ -57,6 +65,10 @@ def require_auth() -> bool:
     """
     Show login UI when a hash is configured. Returns True when access is allowed.
     """
+    from core.app_config import load_env, require_password_config
+
+    load_env()
+    require_password_config(exit_on_fail=True)
     stored = _load_hash()
     if not stored:
         return True

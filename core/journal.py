@@ -7,10 +7,11 @@ import io
 import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
-JOURNAL_PATH = Path(__file__).resolve().parents[1] / "data" / "journal.db"
+from core.app_config import data_dir
+
+JOURNAL_PATH = data_dir() / "journal.db"
 MAX_TEXT = 1000
 
 

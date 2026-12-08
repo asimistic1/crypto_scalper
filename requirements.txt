@@ -6,3 +6,4 @@ python-dotenv==1.2.4
 ccxt==4.5.93
 pyarrow==23.0.1
 tqdm==4.67.1
+websocket-client==1.8.0

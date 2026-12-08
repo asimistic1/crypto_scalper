@@ -10,10 +10,11 @@ import time
 from datetime import timedelta
 
 import streamlit as st
-from dotenv import load_dotenv
 
+from core.app_config import bootstrap
 from core.auth_gate import require_auth
 from core.data import TOP_SYMBOLS_FALLBACK
+from core.log_redaction import install_redact_filter
 from core.rate_limit import BinanceCooldownActive, banner_message, is_in_cooldown
 from core.symbol_ranking import display_to_rest
 from core.weight_budget import weight_used_this_minute
@@ -22,7 +23,8 @@ from ui.planner import apply_price_pick, render_trade_planner
 
 ANALYZE_DEBOUNCE_SECONDS = 3
 
-load_dotenv()
+bootstrap()
+install_redact_filter()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -36,7 +38,11 @@ st.markdown(
     <style>
     .stApp { background-color: #0e1117; }
     @media (max-width: 900px) {
-        [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; }
+        [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; min-width: 100% !important; }
+        .block-container { padding: 0.75rem 0.75rem 2rem; max-width: 100%; }
+        [data-testid="stSidebar"] { min-width: 16rem; }
+        h1 { font-size: 1.35rem; }
+        .stMetric { font-size: 0.95rem; }
     }
     </style>
     """,

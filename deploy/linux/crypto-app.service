@@ -1,0 +1,21 @@
+[Unit]
+Description=Crypto Scalper Streamlit (127.0.0.1 only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cryptoscalper
+WorkingDirectory=/opt/crypto-scalper
+Environment=PYTHONPATH=.
+ExecStart=/opt/crypto-scalper/venv/bin/python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/crypto-scalper/data /opt/crypto-scalper/logs /opt/crypto-scalper/data/backups
+
+[Install]
+WantedBy=multi-user.target

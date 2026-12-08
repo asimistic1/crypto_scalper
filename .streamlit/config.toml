@@ -1,13 +1,21 @@
-# Streamlit — security-focused defaults (local + Community Cloud)
+# Streamlit — bind localhost only; expose via Tailscale Serve (HTTPS).
 
 [theme]
 base = "dark"
 
 [server]
 headless = true
+address = "127.0.0.1"
+port = 8501
 enableXsrfProtection = true
+enableCORS = false
 runOnSave = false
 maxUploadSize = 1
+
+[browser]
+gatherUsageStats = false
+serverAddress = "127.0.0.1"
+serverPort = 8501
 
 [client]
 showErrorDetails = false

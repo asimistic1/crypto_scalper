@@ -4,9 +4,16 @@ from core import alerts as A
 
 
 @pytest.fixture()
-def alerts_db(tmp_path, monkeypatch):
-    monkeypatch.setattr(A, "ALERTS_PATH", tmp_path / "alerts.db")
+def alerts_db(tmp_path):
+    A.set_alerts_path(tmp_path / "alerts.db")
     return tmp_path
+
+
+def test_atomic_trigger_single_winner(alerts_db):
+    aid = A.create_alert("BTCUSDT", "cross_above", 100.0)
+    assert A.atomic_trigger(aid, 101.0, "msg1")
+    assert not A.atomic_trigger(aid, 102.0, "msg2")
+    assert A.active_count() == 0
 
 
 def test_alert_evaluate(alerts_db):

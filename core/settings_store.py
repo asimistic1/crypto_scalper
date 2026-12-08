@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from pathlib import Path
 
-SETTINGS_PATH = Path(__file__).resolve().parents[1] / "data" / "settings.db"
+from core.app_config import data_dir
+
+SETTINGS_PATH = data_dir() / "settings.db"
 
 DEFAULTS = {
     "fee_maker": 0.0001,
